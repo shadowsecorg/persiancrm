@@ -1,0 +1,50 @@
+"use client"
+
+import { Bar, BarChart, CartesianGrid, XAxis, YAxis } from "recharts"
+import { ChartContainer, ChartTooltip, ChartTooltipContent, ChartConfig } from "@/components/ui/chart"
+
+const chartData = [
+  { month: "فروردین", desktop: 186, mobile: 80 },
+  { month: "اردیبهشت", desktop: 305, mobile: 200 },
+  { month: "خرداد", desktop: 237, mobile: 120 },
+  { month: "تیر", desktop: 73, mobile: 190 },
+  { month: "مرداد", desktop: 209, mobile: 130 },
+  { month: "شهریور", desktop: 214, mobile: 140 },
+]
+
+const chartConfig = {
+  desktop: {
+    label: "دسکتاپ",
+    color: "hsl(var(--chart-1))",
+  },
+  mobile: {
+    label: "موبایل",
+    color: "hsl(var(--chart-2))",
+  },
+} satisfies ChartConfig
+
+export function CampaignPerformanceChart() {
+  return (
+    <ChartContainer config={chartConfig} className="min-h-[200px] w-full">
+      <BarChart accessibilityLayer data={chartData} margin={{ right: 10, left: 10 }}>
+        <CartesianGrid vertical={false} />
+        <XAxis
+          dataKey="month"
+          tickLine={false}
+          tickMargin={10}
+          axisLine={false}
+          tickFormatter={(value) => value.slice(0, 3)}
+        />
+        <YAxis
+            tickLine={false}
+            axisLine={false}
+            tickMargin={10}
+            orientation="right"
+        />
+        <ChartTooltip cursor={false} content={<ChartTooltipContent />} />
+        <Bar dataKey="desktop" fill="var(--color-desktop)" radius={4} />
+        <Bar dataKey="mobile" fill="var(--color-mobile)" radius={4} />
+      </BarChart>
+    </ChartContainer>
+  )
+}
