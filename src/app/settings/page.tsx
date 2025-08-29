@@ -10,10 +10,22 @@ import { Label } from "@/components/ui/label";
 import { Separator } from "@/components/ui/separator";
 import { useToast } from "@/hooks/use-toast";
 import { Switch } from "@/components/ui/switch";
+import { PlusCircle, MoreHorizontal, Trash2 } from "lucide-react";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger, DialogFooter, DialogClose } from "@/components/ui/dialog";
+
+const teamMembers = [
+    { id: 1, name: "مریم رضایی", email: "maryam@example.com", role: "مدیر", avatar: "https://picsum.photos/100/100?random=15" },
+    { id: 2, name: "علی اکبری", email: "ali@example.com", role: "عضو تیم", avatar: "https://picsum.photos/100/100?random=16" },
+    { id: 3, name: "سارا حسینی", email: "sara@example.com", role: "مشاهده‌گر", avatar: "https://picsum.photos/100/100?random=17" },
+];
 
 export default function SettingsPage() {
     const { toast } = useToast();
     const [profile, setProfile] = useState({ name: "کاربر نمونه", email: "user@example.com" });
+    const [isInviteDialogOpen, setIsInviteDialogOpen] = useState(false);
     
     const handleProfileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
         const { id, value } = e.target;
@@ -21,7 +33,6 @@ export default function SettingsPage() {
     }
 
     const handleSaveChanges = () => {
-        // Here you would typically send data to a server
         toast({
             title: "موفقیت‌آمیز!",
             description: "تغییرات شما با موفقیت ذخیره شد.",
@@ -75,12 +86,80 @@ export default function SettingsPage() {
 
           <TabsContent value="team">
              <Card>
-              <CardHeader>
-                <CardTitle>مدیریت تیم</CardTitle>
-                <CardDescription>اعضای تیم خود را اضافه یا حذف کنید و سطح دسترسی آن‌ها را مدیریت کنید.</CardDescription>
+              <CardHeader className="flex flex-row items-center justify-between">
+                <div>
+                    <CardTitle>مدیریت تیم</CardTitle>
+                    <CardDescription>اعضای تیم خود را اضافه یا حذف کنید و سطح دسترسی آن‌ها را مدیریت کنید.</CardDescription>
+                </div>
+                 <Dialog open={isInviteDialogOpen} onOpenChange={setIsInviteDialogOpen}>
+                  <DialogTrigger asChild>
+                    <Button>
+                        <PlusCircle className="ml-2 h-4 w-4" />
+                        دعوت عضو جدید
+                    </Button>
+                  </DialogTrigger>
+                  <DialogContent>
+                    <DialogHeader>
+                        <DialogTitle>دعوت عضو جدید به تیم</DialogTitle>
+                        <DialogDescription>ایمیل و سطح دسترسی عضو جدید را مشخص کنید.</DialogDescription>
+                    </DialogHeader>
+                    <div className="space-y-4 py-2">
+                        <div className="space-y-2">
+                            <Label htmlFor="invite-email">آدرس ایمیل</Label>
+                            <Input id="invite-email" type="email" placeholder="user@example.com" />
+                        </div>
+                        <div className="space-y-2">
+                            <Label htmlFor="invite-role">سطح دسترسی</Label>
+                             <Select>
+                                <SelectTrigger id="invite-role">
+                                    <SelectValue placeholder="انتخاب کنید" />
+                                </SelectTrigger>
+                                <SelectContent>
+                                    <SelectItem value="admin">مدیر</SelectItem>
+                                    <SelectItem value="member">عضو تیم</SelectItem>
+                                    <SelectItem value="viewer">مشاهده‌گر</SelectItem>
+                                </SelectContent>
+                            </Select>
+                        </div>
+                    </div>
+                    <DialogFooter>
+                        <DialogClose asChild><Button variant="outline">انصراف</Button></DialogClose>
+                        <Button onClick={() => setIsInviteDialogOpen(false)}>ارسال دعوت‌نامه</Button>
+                    </DialogFooter>
+                  </DialogContent>
+                 </Dialog>
               </CardHeader>
               <CardContent className="space-y-4">
-                <p>این بخش در حال توسعه است. به زودی می‌توانید اعضای تیم خود را در اینجا مدیریت کنید.</p>
+                <div className="space-y-4">
+                    {teamMembers.map((member) => (
+                        <div key={member.id} className="flex items-center justify-between p-2 rounded-lg hover:bg-muted/50">
+                            <div className="flex items-center gap-4">
+                                <Avatar>
+                                    <AvatarImage src={member.avatar} />
+                                    <AvatarFallback>{member.name.charAt(0)}</AvatarFallback>
+                                </Avatar>
+                                <div>
+                                    <p className="font-semibold">{member.name}</p>
+                                    <p className="text-sm text-muted-foreground">{member.email}</p>
+                                </div>
+                            </div>
+                            <div className="flex items-center gap-2">
+                                <p className="text-sm text-muted-foreground">{member.role}</p>
+                                <DropdownMenu>
+                                    <DropdownMenuTrigger asChild>
+                                        <Button variant="ghost" size="icon">
+                                            <MoreHorizontal className="h-4 w-4" />
+                                        </Button>
+                                    </DropdownMenuTrigger>
+                                    <DropdownMenuContent>
+                                        <DropdownMenuItem>تغییر سطح دسترسی</DropdownMenuItem>
+                                        <DropdownMenuItem className="text-red-600">حذف از تیم</DropdownMenuItem>
+                                    </DropdownMenuContent>
+                                </DropdownMenu>
+                            </div>
+                        </div>
+                    ))}
+                </div>
               </CardContent>
             </Card>
           </TabsContent>
@@ -91,8 +170,26 @@ export default function SettingsPage() {
                 <CardTitle>اطلاعات پرداخت</CardTitle>
                 <CardDescription>روش پرداخت و تاریخچه فاکتورها را مشاهده و مدیریت کنید.</CardDescription>
               </CardHeader>
-              <CardContent className="space-y-4">
-                 <p>این بخش در حال توسعه است. به زودی می‌توانید اطلاعات پرداخت خود را در اینجا مدیریت کنید.</p>
+              <CardContent className="space-y-6">
+                <div>
+                    <h3 className="text-lg font-medium mb-2">روش پرداخت</h3>
+                    <Card className="p-4 flex items-center justify-between">
+                       <div className="flex items-center gap-3">
+                            <div className="bg-gray-200 p-2 rounded-md">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-6 w-6 text-gray-600"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></svg>
+                            </div>
+                            <div>
+                                <p className="font-semibold">Visa **** 4242</p>
+                                <p className="text-sm text-muted-foreground">انقضا: ۰۶/۲۶</p>
+                            </div>
+                       </div>
+                       <Button variant="outline" size="sm">تغییر</Button>
+                    </Card>
+                </div>
+                <div>
+                     <h3 className="text-lg font-medium mb-2">تاریخچه پرداخت</h3>
+                     <p className="text-sm text-muted-foreground">برای مشاهده تاریخچه کامل پرداخت‌ها به صفحه <a href="/invoices" className="text-primary underline">صورتحساب‌ها</a> مراجعه کنید.</p>
+                </div>
               </CardContent>
             </Card>
           </TabsContent>
@@ -134,3 +231,5 @@ export default function SettingsPage() {
     </div>
   );
 }
+
+    
