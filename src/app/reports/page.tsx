@@ -9,7 +9,7 @@ export default function ReportsPage() {
     <div className="flex flex-col min-h-screen bg-muted/40 animate-fade-in">
       <header className="flex h-16 shrink-0 items-center justify-between border-b bg-background/80 backdrop-blur-sm px-6 sticky top-0 z-10">
         <h1 className="text-2xl font-semibold font-headline">گزارشات</h1>
-        <Button>
+        <Button disabled>
             <PlusCircle className="ml-2 h-4 w-4" />
             گزارش جدید
         </Button>

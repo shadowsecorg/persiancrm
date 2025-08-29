@@ -4,7 +4,7 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
 import { Sidebar, SidebarContent, SidebarFooter, SidebarHeader, SidebarMenu, SidebarMenuButton, SidebarMenuItem } from '@/components/ui/sidebar';
 import { Toaster } from '@/components/ui/toaster';
-import { BarChart3, Calendar, FolderKanban, LayoutDashboard, LogOut, Receipt, Settings, Users, Star } from 'lucide-react';
+import { BarChart3, Calendar, FolderKanban, LayoutDashboard, LogOut, Receipt, Settings, Users, Star, Trophy } from 'lucide-react';
 import Link from 'next/link';
 import { SidebarProvider } from '@/components/ui/sidebar';
 
@@ -67,7 +67,7 @@ export default function RootLayout({
                   </SidebarMenuItem>
                   <SidebarMenuItem>
                     <SidebarMenuButton asChild tooltip="باشگاه مشتریان">
-                      <Link href="/customer-club"><Star /><span>باشگاه مشتریان</span></Link>
+                      <Link href="/customer-club"><Trophy /><span>باشگاه مشتریان</span></Link>
                     </SidebarMenuButton>
                   </SidebarMenuItem>
                   <SidebarMenuItem>

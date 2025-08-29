@@ -7,11 +7,11 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { Badge } from "@/components/ui/badge";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger, DialogFooter, DialogClose } from "@/components/ui/dialog";
+import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from "@/components/ui/alert-dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { PlusCircle, MoreHorizontal } from "lucide-react";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
-
 
 const initialCustomers = [
   { id: 1, name: "شرکت آفتاب", email: "contact@aftab.co", projects: 3, status: "فعال", avatar: "https://picsum.photos/200/200?random=1", initials: "شآ", aiHint: "company logo" },
@@ -24,13 +24,13 @@ const initialCustomers = [
 export default function CustomersPage() {
   const [customers, setCustomers] = useState(initialCustomers);
   const [newCustomer, setNewCustomer] = useState({ name: '', email: '' });
-  const [isDialogOpen, setIsDialogOpen] = useState(false);
+  const [isAddDialogOpen, setIsAddDialogOpen] = useState(false);
 
   const handleAddCustomer = (e: React.FormEvent) => {
     e.preventDefault();
     if (!newCustomer.name || !newCustomer.email) return;
 
-    const newId = Math.max(...customers.map(c => c.id)) + 1;
+    const newId = Math.max(0, ...customers.map(c => c.id)) + 1;
     const initials = newCustomer.name.split(' ').map(n => n[0]).slice(0, 2).join('');
     
     setCustomers([...customers, {
@@ -44,14 +44,18 @@ export default function CustomersPage() {
     }]);
 
     setNewCustomer({ name: '', email: '' });
-    setIsDialogOpen(false);
+    setIsAddDialogOpen(false);
   };
+  
+  const handleDeleteCustomer = (id: number) => {
+    setCustomers(customers.filter(c => c.id !== id));
+  }
 
   return (
     <div className="flex flex-col min-h-screen bg-muted/40 animate-fade-in">
       <header className="flex h-16 shrink-0 items-center justify-between border-b bg-background/80 backdrop-blur-sm px-6 sticky top-0 z-10">
         <h1 className="text-2xl font-semibold font-headline">مشتریان</h1>
-        <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
+        <Dialog open={isAddDialogOpen} onOpenChange={setIsAddDialogOpen}>
           <DialogTrigger asChild>
             <Button>
               <PlusCircle className="ml-2 h-4 w-4" />
@@ -135,8 +139,24 @@ export default function CustomersPage() {
                                 </Button>
                             </DropdownMenuTrigger>
                             <DropdownMenuContent align="end">
-                                <DropdownMenuItem>ویرایش</DropdownMenuItem>
-                                <DropdownMenuItem>حذف</DropdownMenuItem>
+                                <DropdownMenuItem onSelect={(e) => e.preventDefault()}>ویرایش</DropdownMenuItem>
+                                 <AlertDialog>
+                                    <AlertDialogTrigger asChild>
+                                        <DropdownMenuItem onSelect={(e) => e.preventDefault()} className="text-red-600 focus:text-red-600">حذف</DropdownMenuItem>
+                                    </AlertDialogTrigger>
+                                    <AlertDialogContent>
+                                        <AlertDialogHeader>
+                                        <AlertDialogTitle>آیا مطمئن هستید؟</AlertDialogTitle>
+                                        <AlertDialogDescription>
+                                            این عمل قابل بازگشت نیست. با این کار مشتری '{customer.name}' برای همیشه حذف خواهد شد.
+                                        </AlertDialogDescription>
+                                        </AlertDialogHeader>
+                                        <AlertDialogFooter>
+                                        <AlertDialogCancel>انصراف</AlertDialogCancel>
+                                        <AlertDialogAction onClick={() => handleDeleteCustomer(customer.id)} className="bg-red-600 hover:bg-red-700">حذف</AlertDialogAction>
+                                        </AlertDialogFooter>
+                                    </AlertDialogContent>
+                                </AlertDialog>
                             </DropdownMenuContent>
                         </DropdownMenu>
                     </TableCell>
