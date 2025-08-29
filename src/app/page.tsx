@@ -1,17 +1,54 @@
-import { BarChart3, FolderKanban, Users, Wallet } from "lucide-react";
+
+"use client";
+
+import { useState } from "react";
+import { BarChart3, FolderKanban, Users, Wallet, PlusCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger, DialogFooter, DialogClose } from "@/components/ui/dialog";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 import { CampaignPerformanceChart } from "@/components/dashboard/campaign-performance-chart";
 import { RevenueStreamsChart } from "@/components/dashboard/revenue-streams-chart";
 import { ClientActivity } from "@/components/dashboard/client-activity";
 import { UpcomingDeadlines } from "@/components/dashboard/upcoming-deadlines";
 
 export default function Home() {
+  const [isCampaignDialogOpen, setIsCampaignDialogOpen] = useState(false);
+
   return (
     <div className="flex flex-col min-h-screen">
       <header className="flex h-16 shrink-0 items-center justify-between border-b bg-background/80 backdrop-blur-sm px-6 sticky top-0 z-10">
         <h1 className="text-2xl font-semibold font-headline">داشبورد</h1>
-        <Button>+ کمپین جدید</Button>
+        <Dialog open={isCampaignDialogOpen} onOpenChange={setIsCampaignDialogOpen}>
+          <DialogTrigger asChild>
+            <Button>
+              <PlusCircle className="ml-2 h-4 w-4" />
+              کمپین جدید
+            </Button>
+          </DialogTrigger>
+          <DialogContent className="sm:max-w-[425px]">
+            <DialogHeader>
+              <DialogTitle>افزودن کمپین جدید</DialogTitle>
+            </DialogHeader>
+            <div className="grid gap-4 py-4">
+              <div className="grid grid-cols-4 items-center gap-4">
+                <Label htmlFor="campaign-name" className="text-right">نام کمپین</Label>
+                <Input id="campaign-name" className="col-span-3" placeholder="مثلا: کمپین فروش تابستانه"/>
+              </div>
+              <div className="grid grid-cols-4 items-center gap-4">
+                <Label htmlFor="budget" className="text-right">بودجه</Label>
+                <Input id="budget" type="text" className="col-span-3" placeholder="به تومان"/>
+              </div>
+            </div>
+            <DialogFooter>
+              <DialogClose asChild>
+                <Button type="button" variant="secondary">انصراف</Button>
+              </DialogClose>
+              <Button type="submit" onClick={() => setIsCampaignDialogOpen(false)}>افزودن</Button>
+            </DialogFooter>
+          </DialogContent>
+        </Dialog>
       </header>
       <main className="flex-1 space-y-6 p-6">
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">

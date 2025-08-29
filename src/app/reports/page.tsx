@@ -1,18 +1,55 @@
+
+"use client";
+import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { PlusCircle, TrendingUp, Users, DollarSign, Activity } from "lucide-react";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger, DialogFooter, DialogClose } from "@/components/ui/dialog";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 import { CampaignPerformanceChart } from "@/components/dashboard/campaign-performance-chart";
 import { RevenueStreamsChart } from "@/components/dashboard/revenue-streams-chart";
 
 export default function ReportsPage() {
+    const [isReportDialogOpen, setIsReportDialogOpen] = useState(false);
+
+    const handleAddReport = () => {
+        setIsReportDialogOpen(false);
+    }
+
   return (
     <div className="flex flex-col min-h-screen bg-muted/40 animate-fade-in">
       <header className="flex h-16 shrink-0 items-center justify-between border-b bg-background/80 backdrop-blur-sm px-6 sticky top-0 z-10">
         <h1 className="text-2xl font-semibold font-headline">گزارشات</h1>
-        <Button disabled>
-            <PlusCircle className="ml-2 h-4 w-4" />
-            گزارش جدید
-        </Button>
+        <Dialog open={isReportDialogOpen} onOpenChange={setIsReportDialogOpen}>
+          <DialogTrigger asChild>
+            <Button>
+                <PlusCircle className="ml-2 h-4 w-4" />
+                گزارش جدید
+            </Button>
+          </DialogTrigger>
+          <DialogContent className="sm:max-w-[425px]">
+            <DialogHeader>
+              <DialogTitle>ایجاد گزارش جدید</DialogTitle>
+            </DialogHeader>
+            <div className="grid gap-4 py-4">
+              <div className="grid grid-cols-4 items-center gap-4">
+                <Label htmlFor="report-name" className="text-right">نام گزارش</Label>
+                <Input id="report-name" className="col-span-3" placeholder="مثلا: گزارش فروش ماهانه"/>
+              </div>
+              <div className="grid grid-cols-4 items-center gap-4">
+                <Label htmlFor="report-type" className="text-right">نوع</Label>
+                <Input id="report-type" className="col-span-3" placeholder="مثلا: مالی، عملکرد"/>
+              </div>
+            </div>
+            <DialogFooter>
+              <DialogClose asChild>
+                <Button type="button" variant="secondary">انصراف</Button>
+              </DialogClose>
+              <Button type="submit" onClick={handleAddReport}>ایجاد</Button>
+            </DialogFooter>
+          </DialogContent>
+        </Dialog>
       </header>
       <main className="flex-1 space-y-6 p-6">
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
