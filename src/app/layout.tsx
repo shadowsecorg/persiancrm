@@ -66,33 +66,33 @@ export default function RootLayout({
             <SidebarContent>
               <SidebarMenu>
                 <SidebarMenuItem>
-                  <SidebarMenuButton asChild isActive tooltip="داشبورد">
+                  <SidebarMenuButton asChild tooltip="داشبورد">
                     <Link href="/"><LayoutDashboard /><span>داشبورد</span></Link>
                   </SidebarMenuButton>
                 </SidebarMenuItem>
                 <SidebarMenuItem>
                   <SidebarMenuButton asChild tooltip="مشتریان">
-                    <Link href="#"><Users /><span>مشتریان</span></Link>
+                    <Link href="/customers"><Users /><span>مشتریان</span></Link>
                   </SidebarMenuButton>
                 </SidebarMenuItem>
                 <SidebarMenuItem>
                   <SidebarMenuButton asChild tooltip="پروژه‌ها">
-                    <Link href="#"><FolderKanban /><span>پروژه‌ها</span></Link>
+                    <Link href="/projects"><FolderKanban /><span>پروژه‌ها</span></Link>
                   </SidebarMenuButton>
                 </SidebarMenuItem>
                 <SidebarMenuItem>
                   <SidebarMenuButton asChild tooltip="صورتحساب‌ها">
-                    <Link href="#"><Receipt /><span>صورتحساب‌ها</span></Link>
+                    <Link href="/invoices"><Receipt /><span>صورتحساب‌ها</span></Link>
                   </SidebarMenuButton>
                 </SidebarMenuItem>
                 <SidebarMenuItem>
                   <SidebarMenuButton asChild tooltip="گزارشات">
-                    <Link href="#"><BarChart3 /><span>گزارشات</span></Link>
+                    <Link href="/reports"><BarChart3 /><span>گزارشات</span></Link>
                   </SidebarMenuButton>
                 </SidebarMenuItem>
                 <SidebarMenuItem>
                   <SidebarMenuButton asChild tooltip="وظایف">
-                    <Link href="#"><Calendar /><span>وظایف</span></Link>
+                    <Link href="/tasks"><Calendar /><span>وظایف</span></Link>
                   </SidebarMenuButton>
                 </SidebarMenuItem>
               </SidebarMenu>
@@ -101,7 +101,7 @@ export default function RootLayout({
               <SidebarMenu>
                 <SidebarMenuItem>
                     <SidebarMenuButton asChild tooltip="تنظیمات">
-                        <Link href="#"><Settings /><span>تنظیمات</span></Link>
+                        <Link href="/settings"><Settings /><span>تنظیمات</span></Link>
                     </SidebarMenuButton>
                 </SidebarMenuItem>
                 <SidebarMenuItem>
